@@ -11,7 +11,7 @@ Used in:
 
 - `Assets/Resources/Audio/SFX`
 
-The local folder `音效接入说明` documents the selected sound-effect mapping for project maintenance.
+Only the selected sound-effect files needed by the game are included in the repository.
 
 ## Unity
 
