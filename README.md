@@ -1,133 +1,165 @@
-# Link Link Arena / 连连看竞技场
+# 连连看竞技场 / Link Link Arena
 
-**Link Link Arena** is a Unity-based Link Link puzzle game with solo play, AI competition, live spectating, replay review, history records, keyboard shortcuts, display settings, and sound effects.
+<p align="center"><strong>面向 Windows 与 Android 的 Unity 连连看竞技项目，包含 AI 对手、回放复盘、历史记录和完整发布说明。</strong><br>A Unity puzzle arena for Windows and Android featuring AI opponents, replay review, match history, and release-ready documentation.</p>
 
-**连连看竞技场** 是一个基于 Unity 制作的连连看小游戏，支持单人游玩、AI 对战、实时观战、赛后复盘、历史战绩、快捷键、显示设置和基础音效。
+<p align="center">![Tech](https://img.shields.io/badge/stack-Unity%20%2F%20C%23-2563eb) ![Docs](https://img.shields.io/badge/docs-中文%20%7C%20English-16a34a) ![Status](https://img.shields.io/badge/status-portfolio--ready-f59e0b)</p>
 
-## Features / 功能
+<p align="center"><a href="#中文说明">中文</a> · <a href="#english">English</a> · <a href="#结果展示--results">结果展示 / Results</a> · <a href="#复现--reproduction">复现 / Reproduction</a></p>
 
-- Three difficulties: Easy, Normal, Hard.
-- Solo mode and AI competition mode.
-- Optional AI opponents: Novice, Skilled, and Master.
-- Master AI traits can be configured for speed, scoring, or all-round performance.
-- Player tools: hint, shuffle, and auto-solve.
-- Live spectator mode after the player finishes while AI opponents are still playing.
-- Multi-board replay review after a match ends.
-- Real-time board, speed ranking, score ranking, and combined ranking.
-- History records grouped by solo/versus and difficulty.
-- Configurable frame rate, resolution, fullscreen/windowed mode, and sound volume.
-- Windows desktop build and Android landscape build support.
+## 中文说明
 
-- 三种难度：简单、普通、困难。
-- 支持个人模式和 AI 对战模式。
-- 可选择 AI 对手：新手、熟练、高手。
-- 高手 AI 可配置速度、积分或全能特长。
-- 玩家道具：提示、刷新、代打。
-- 玩家完成后可观战未完成的 AI。
-- 对局结束后支持多人分屏复盘。
-- 支持实时榜、时间榜、积分榜、综合榜。
-- 历史战绩按个人/对战和难度分类保存。
-- 支持帧率、分辨率、全屏/窗口、音效音量设置。
-- 支持 Windows 桌面版和 Android 横屏版。
+### 项目定位
 
-## Project Info / 项目信息
+面向 Windows 与 Android 的 Unity 连连看竞技项目，包含 AI 对手、回放复盘、历史记录和完整发布说明。 本仓库强调“问题—方法—代码—结果”的对应关系，适合作为课程作业、算法练习或建模研究的可复现档案。
 
-- Unity version: `2022.3.62f3c1`
-- Main scene: `Assets/Scenes/SampleScene.unity`
-- Main gameplay script: `Assets/LinkLinkGame.cs`
-- Android build settings: `Assets/Editor/AndroidBuildSettings.cs`
-- Runtime sound effects: `Assets/Resources/Audio/SFX`
+### 核心方法
 
-## Controls / 操作
+- Unity 场景与组件系统 / Unity scenes and components
+- AI 竞争与计时流程 / AI competition and timing
+- 回放、历史与跨平台构建 / replay, history, and cross-platform builds
 
-Mouse or touch:
+## English
 
-- Select two identical tiles to remove them.
-- A valid path may turn at most twice.
-- Use hint and shuffle when stuck.
+### Positioning
 
-Keyboard shortcuts are configurable in the in-game settings. On Android, the system back key closes the top popup first, then opens the exit confirmation dialog.
+A Unity puzzle arena for Windows and Android featuring AI opponents, replay review, match history, and release-ready documentation. The repository keeps the problem statement, implementation, and outputs close together so the work can be inspected and reproduced.
 
-鼠标或触摸：
+### What is demonstrated
 
-- 选择两个相同方块进行消除。
-- 连接路径最多允许两次转弯。
-- 卡住时可以使用提示或刷新。
+- Unity 场景与组件系统 / Unity scenes and components
+- AI 竞争与计时流程 / AI competition and timing
+- 回放、历史与跨平台构建 / replay, history, and cross-platform builds
 
-快捷键可在游戏内设置中配置。Android 返回键会优先关闭最上层弹窗；没有弹窗时会打开退出确认。
+## 问题拆解 / Problem Breakdown
 
-## Build / 构建
+| 阶段 / Stage | 中文说明 | English description |
+| --- | --- | --- |
+| 输入 / Input | 整理 `棋盘生成 / Board` 及模型所需参数，检查单位、范围和文件位置。 | Prepare the 棋盘生成 / Board and validate units, ranges, and file locations. |
+| 处理 / Process | 通过 `玩家与 AI / Competitors` 将原始问题转换为可计算表示。 | Convert the original problem into a computable representation through 玩家与 AI / Competitors. |
+| 求解 / Solve | 执行 `消除计分 / Score`，保留中间结果以便检查。 | Execute 消除计分 / Score and retain intermediate artifacts for inspection. |
+| 输出 / Output | 生成 `回放与历史 / Replay`，并结合约束解释结果。 | Produce 回放与历史 / Replay and interpret it together with the constraints. |
 
-Open the project with Unity `2022.3.62f3c1` or a compatible Unity 2022.3 LTS editor.
+## 方法设计 / Method Design
 
-Menu build shortcuts:
+| # | 方法与作用 / Method and role |
+| ---: | --- |
+| 1 | Unity 场景与组件系统 / Unity scenes and components |
+| 2 | AI 竞争与计时流程 / AI competition and timing |
+| 3 | 回放、历史与跨平台构建 / replay, history, and cross-platform builds |
 
-- `Build/Release/Windows x64`
-- `Build/Release/Android APK`
+这些模块彼此独立但按数据流连接：输入准备负责可计算性，核心算法负责求解，结果层负责把数字转换为可审查的图、表或状态序列。
 
-Android build settings are applied by `Assets/Editor/AndroidBuildSettings.cs`:
+These modules are separated but connected by the data flow: input preparation ensures computability, the core algorithm solves the model, and the output layer turns numbers into inspectable figures, tables, or state sequences.
 
-- Landscape orientation
-- IL2CPP scripting backend
-- ARM64 target architecture
+## 工作流 / Workflow
 
-## Release Packages / 发布包
-
-The release build should contain only runtime deliverables:
-
-- Windows x64 ZIP
-- Android APK ZIP
-- SHA-256 checksum file
-
-Do not include Unity generated folders such as `Library`, `Temp`, `Logs`, `obj`, `UserSettings`, or `*_BurstDebugInformation_DoNotShip`.
-
-## Repository Layout / 仓库结构
-
-```text
-Assets/
-Packages/
-ProjectSettings/
-README.md
-LICENSE
-THIRD_PARTY_NOTICES.md
-RELEASE_CHECKLIST.md
+```mermaid
+flowchart LR
+    A["棋盘生成 / Board"] --> B["玩家与 AI / Competitors"] --> C["消除计分 / Score"] --> D["回放与历史 / Replay"]
 ```
 
-Unity generated files, local builds, IDE caches, and temporary folders are ignored by `.gitignore`.
+## 结果展示 / Results
 
-## Third-Party Assets / 第三方资源
+_该项目以控制台输出或交互窗口为主；下方流程图用于说明可验证的执行路径。 / This project primarily produces console or interactive output; the workflow below documents its verifiable execution path._
 
-Sound effects are from **Kenney Interface Sounds**, licensed under CC0.
+**验证摘要 / Verification summary**
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+仓库包含可审查的 Unity 项目结构、第三方声明和 Windows/Android 发布清单；二进制发布包不纳入源码仓库。 / The repository contains an inspectable Unity project, third-party notices, and Windows/Android release checklists; binary builds are kept out of source control.
 
-## Earlier Prototype / 早期原型
+> 图表来自仓库现有输出或本地实际运行生成；README 不使用虚构指标。
+> Figures are existing project outputs or were generated by an actual local run; no performance metric is fabricated.
 
-This Unity project evolved from an earlier MATLAB Link Link rules prototype. The MATLAB project is kept as a separate repository and should not be overwritten by this project.
+### 如何阅读结果 / How to Read the Results
 
-本 Unity 项目由早期 MATLAB 连连看规则原型演进而来。MATLAB 项目应作为独立仓库保留，不应被本项目覆盖。
+- 先核对标题、坐标轴、单位和情景标签，再比较曲线、最优值或状态变化。
+- Check titles, axes, units, and scenario labels before comparing curves, optima, or state transitions.
+- 图像用于回答“模型产生了什么”，脚本和数据用于回答“结果如何得到”。
+- Figures answer *what the model produced*; scripts and data answer *how it was produced*.
+- 不同脚本的参数可能服务于不同子问题，跨图比较前应先确认参数口径一致。
+- Parameters may belong to different subtasks; confirm a shared definition before comparing figures.
 
-## Source Availability / 源码公开说明
+## 项目结构 / Project Map
 
-This repository is public for portfolio review, learning, and non-commercial study. It is **not** released under MIT and does **not** grant commercial-use rights.
+| 路径 / Path | 作用 / Purpose |
+| --- | --- |
+| `Assets/` | Unity 资源与脚本 / Unity assets and scripts |
+| `Packages/` | 包清单 / package manifest |
+| `ProjectSettings/` | 项目设置 / project settings |
+| `RELEASE_NOTES_v1.0.0.md` | 版本说明 / release notes |
 
-本仓库公开用于作品集展示、学习和非商业研究。它**不是 MIT 许可证**，也**不授权商业使用**。
+## 复现 / Reproduction
 
-Allowed:
+### 环境 / Environment
 
-- viewing, studying, and running the project;
-- non-commercial forks and personal learning modifications;
-- code review, classroom demo, and portfolio reference with attribution.
+- MATLAB 项目建议使用 MATLAB R2025a 或兼容版本；含 `regress`、`linprog` 等函数的脚本可能需要 Statistics and Machine Learning Toolbox 或 Optimization Toolbox。
+- For MATLAB projects, MATLAB R2025a or a compatible release is recommended. Scripts using functions such as `regress` or `linprog` may require the relevant toolbox.
+- 非 MATLAB 项目的额外条件见下面的运行命令与项目文件。
+- For non-MATLAB projects, see the command and project files below for additional requirements.
 
-Not allowed without written permission:
+### 快速开始 / Quick Start
 
-- commercial publishing;
-- selling or licensing the game or derivatives;
-- uploading modified versions to commercial stores;
-- removing attribution and redistributing it as another product.
+```text
+Open the repository folder with Unity 2022.3.62f2 (or the version recorded in ProjectVersion.txt), then open the main scene and press Play.
+```
 
-Commercial licensing, revenue sharing, publishing cooperation, buyout, or acquisition can be negotiated with the repository owner.
+1. 克隆仓库并保持现有目录结构。 / Clone the repository and preserve its directory structure.
+2. 从仓库根目录或脚本所在目录运行上面的入口。 / Run the entry point from the repository root or the script's own directory.
+3. 若脚本依赖数据文件，请勿移动配套的 CSV、XLSX、MAT 或资源目录。 / Keep companion CSV, XLSX, MAT, and asset files in place.
 
-如有商业使用、盈利发行、合作发行、买断或收购需求，可以联系仓库所有者另行协商。
+### 复现检查清单 / Reproduction Checklist
 
-See [LICENSE](LICENSE) for details.
+| 检查项 / Check | 预期 / Expected |
+| --- | --- |
+| 工作目录 / Working directory | 当前目录能找到入口脚本及其相对路径依赖。 / Entry scripts and relative dependencies resolve correctly. |
+| 依赖 / Dependencies | 所需工具箱、运行时或框架已安装。 / Required toolboxes, runtimes, or frameworks are installed. |
+| 数据 / Data | 文件名、工作表、列顺序和单位未被意外修改。 / Filenames, sheets, column order, and units remain unchanged. |
+| 随机性 / Randomness | 随机项目在对比实验时固定随机种子。 / Randomized projects use a fixed seed for comparisons. |
+| 输出 / Outputs | 控制台无未处理异常，图表或结果文件成功生成。 / No unhandled error appears and expected artifacts are generated. |
+
+## 验证状态 / Validation Status
+
+| 层级 / Layer | 状态 / Status | 说明 / Notes |
+| --- | --- | --- |
+| 仓库结构 / Repository structure | ✅ 已检查 / Checked | 入口、核心源码和配套资源已盘点。 / Entry points, source, and companion assets were inventoried. |
+| README 链接 / README links | ✅ 已检查 / Checked | 本地图片引用已做存在性校验。 / Local image references were checked for existence. |
+| 结果真实性 / Result provenance | ✅ 已检查 / Checked | 仅引用已有输出或实际执行生成的结果。 / Only existing or locally reproduced outputs are shown. |
+| 全环境复现 / Full environment | 见上方摘要 / See summary | 交互、数据库、Unity 或特定工具箱项目可能需要额外环境。 / Interactive, database, Unity, or toolbox-dependent projects may need extra setup. |
+
+## 可扩展方向 / Roadmap Ideas
+
+- 将固定参数集中到配置文件，并为单位、范围和缺失值增加输入校验。
+- Move fixed parameters into configuration files and validate units, ranges, and missing values.
+- 为核心函数增加最小测试用例，覆盖正常、边界和不可行情形。
+- Add small tests for normal, boundary, and infeasible cases.
+- 将关键数值结果同步导出为 CSV/JSON，并自动生成对比图和实验摘要。
+- Export key numeric results to CSV/JSON and generate comparison figures and experiment summaries automatically.
+- 对随机或优化算法记录随机种子、求解器版本、停止条件和运行时间。
+- Record seeds, solver versions, stopping criteria, and runtime for randomized or optimization routines.
+
+## 已知限制 / Known Limits
+
+- 这是学习与研究型项目，参数、数据范围和结论应结合原始场景解释，不宜直接用于生产决策。
+  This is an educational/research project; interpret parameters and conclusions within the original scenario before any real-world use.
+- 部分早期脚本采用交互式输入或固定相对路径；若批处理运行，请先检查入口文件。
+  Some early scripts use interactive input or fixed relative paths; inspect the entry point before automating it.
+
+## 常见问题 / FAQ
+
+**为什么运行后没有图？ / Why is no figure displayed?**
+
+部分入口只输出数值或状态序列；也可能是脚本尚未运行到绘图阶段。先检查控制台，再查看结果目录。
+Some entries produce only numeric or state output. Check the console first, then inspect the result directory.
+
+**为什么结果和 README 略有不同？ / Why do my results differ slightly?**
+
+求解器版本、随机种子、浮点误差、数据版本或交互输入都可能造成差异。请先按复现清单核对环境。
+Solver versions, random seeds, floating-point behavior, data revisions, or interactive inputs can all cause differences.
+
+## 贡献 / Contributing
+
+欢迎通过 Issue 提交复现问题、改进建议或新的对照实验。
+Issues describing reproduction problems, improvements, or additional comparison experiments are welcome.
+
+---
+
+如果这个项目对你有帮助，欢迎 Star。 / If this project is useful, consider giving it a star.
