@@ -2,7 +2,7 @@
 
 <p align="center"><strong>面向 Windows 与 Android 的 Unity 连连看竞技项目，包含 AI 对手、回放复盘、历史记录和完整发布说明。</strong><br>A Unity puzzle arena for Windows and Android featuring AI opponents, replay review, match history, and release-ready documentation.</p>
 
-<p align="center">![Tech](https://img.shields.io/badge/stack-Unity%20%2F%20C%23-2563eb) ![Docs](https://img.shields.io/badge/docs-中文%20%7C%20English-16a34a) ![Status](https://img.shields.io/badge/status-portfolio--ready-f59e0b)</p>
+<p align="center"><img alt="Tech stack" src="https://img.shields.io/badge/stack-Unity%20%2F%20C%23-2563eb"> <img alt="Documentation language" src="https://img.shields.io/badge/docs-中文%20%7C%20English-16a34a"> <img alt="Project status" src="https://img.shields.io/badge/status-portfolio--ready-f59e0b"></p>
 
 <p align="center"><a href="#中文说明">中文</a> · <a href="#english">English</a> · <a href="#结果展示--results">结果展示 / Results</a> · <a href="#复现--reproduction">复现 / Reproduction</a></p>
 
