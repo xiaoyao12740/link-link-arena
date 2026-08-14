@@ -6,6 +6,12 @@
 
 <p align="center"><a href="#中文说明">中文</a> · <a href="#english">English</a> · <a href="#结果展示--results">结果展示 / Results</a> · <a href="#复现--reproduction">复现 / Reproduction</a></p>
 
+## 下载 / Download
+
+Windows x64 与 Android 安装包、校验和及版本说明均在 [GitHub Releases](https://github.com/xiaoyao12740/link-link-arena/releases/latest) 提供。
+
+Windows x64 and Android builds, checksums, and release notes are available from [GitHub Releases](https://github.com/xiaoyao12740/link-link-arena/releases/latest).
+
 ## 中文说明
 
 ### 项目定位
